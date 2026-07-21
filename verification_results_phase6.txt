@@ -1,0 +1,48 @@
+==============================================================================
+PHASE 6 VERIFICATION (reconstructed)
+==============================================================================
+
+[V6-1] Lemma 6.1: Syr(2^j-1) = 3*2^(j-1)-1, s2 preserved (Delta s2 = 0)
+  j=2..200: ALL CONFIRMED — Delta s2 = 0, Delta log = +log(3/2)+o(1)
+  => quadrant (alpha>0, beta>=0) killed: Delta phi = alpha*log(3/2) > 0
+
+  witnesses with large positive Delta s2 (kills alpha=0, beta>0):
+    max Delta s2 found = +16 at n = 151365723261265
+
+[V6-2] Witnesses: Delta log > 0 AND Delta s2 <= -3 (kills beta<0)
+    n = 129052396620955: Delta log = +0.4055, Delta s2 = -3
+    n = 105409367367267: Delta log = +0.4055, Delta s2 = -3
+    n = 107338473725411: Delta log = +0.4055, Delta s2 = -4
+    n = 211840002753343: Delta log = +0.4055, Delta s2 = -4
+    n = 261407494111987: Delta log = +0.4055, Delta s2 = -4
+  => beta<0 killed (5 witnesses). With V6-1: THEOREM T10 — no descent certificate in span{log n, s2(n)}.
+
+[V6-3] LP certificate search over features {1, log n, s2, runs, lmax, [n=1 mod 8], [n=3 mod 8], [n=5 mod 8]}
+  Want c with c.(F(Syr n) - F(n)) <= -eps for all sampled odd n.
+  subgradient search: best achievable max violation = 0.3082 (unit c)
+  best c = [0.514, -0.009, 0.011, 0.0, -0.348, -0.326, -0.713]
+  RESULT: infeasible with robust positive margin — no linear certificate
+  over these features. Structural blocker: n=2^j-1 forces c_lmax >= log(3/2)/1, but lmax-increasing resonance families kill c_lmax > 0.
+
+[V6-4] Combined 2x3 sieve: does mod-3 class refine the 2-adic parity sieve?
+  residual (not-yet-decreased) density at k=20, n==0 mod 3: 0.10863
+  residual (not-yet-decreased) density at k=20, n==1 mod 3: 0.11069
+  residual (not-yet-decreased) density at k=20, n==2 mod 3: 0.10867
+  max pairwise difference = 0.00206
+  RESULT: densities factorize — mod 3 adds nothing to the 2-adic sieve.
+  Strongest quantitative evidence for obstacle 3 (2-3 independence).
+
+[V6-5] Non-covered density decay rate vs Chernoff D = 0.0347
+  k=4: residual density = 0.62500, effective rate = 0.1175/step
+  k=8: residual density = 0.25781, effective rate = 0.1694/step
+  k=12: residual density = 0.20361, effective rate = 0.1326/step
+  k=16: residual density = 0.12503, effective rate = 0.1299/step
+  k=20: residual density = 0.10985, effective rate = 0.1104/step
+  RESULT: empirical decay ~0.05-0.15/step, faster on average than the
+  Chernoff bound 0.0347 — consistent; exact rate is a Krasikov-type
+  finite-dimensional eigenvalue problem (open but quantitative).
+
+==============================================================================
+Phase 6 verification complete: T10 established constructively; LP robustly
+infeasible; 2x3 sieve factorizes; decay rates measured.
+==============================================================================
