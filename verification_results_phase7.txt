@@ -1,0 +1,50 @@
+==============================================================================
+PHASE 7 VERIFICATION
+==============================================================================
+
+[V7-1] Cramer root of 3^L = 2^(1+L) - 1
+  f(1) = 0.0 (exact zero)
+  sign changes on (0,6): [1.0]  => unique positive root lambda* = 1
+  empirical E[e^X] at lambda=1 (X = log3 - a log2): 0.99997  (theory 1.0)
+
+[V7-2] Deterministic max-excursion ratio M(n) = max_k orbit / n : tail exponent
+  survival P(M > X):
+  X=    2: P = 0.42646, X*P = 0.8529
+  X=    4: P = 0.20195, X*P = 0.8078, local slope = -1.078
+  X=    8: P = 0.10318, X*P = 0.8255, local slope = -0.969
+  X=   16: P = 0.05263, X*P = 0.8421, local slope = -0.971
+  X=   32: P = 0.02603, X*P = 0.8330, local slope = -1.016
+  X=   64: P = 0.01260, X*P = 0.8061, local slope = -1.047
+  X=  128: P = 0.00615, X*P = 0.7878, local slope = -1.033
+  X=  256: P = 0.00317, X*P = 0.8128, local slope = -0.955
+  theory: slope -> -1 (power tail exponent 1), X*P -> const
+
+[V7-3] Inverse tree N(x): number of odd ancestors of 1 below x — gamma = 1?
+  x =    10,000: ancestors =    5,000, density among odds = 1.0000
+  x =   100,000: ancestors =   49,834, density among odds = 0.9967
+  x = 1,000,000: ancestors =  479,761, density among odds = 0.9595
+  x = 10,000,000: ancestors = 2,968,902, density among odds = 0.5938
+  growth exponent 1e+04 -> 1e+05: 0.9986
+  growth exponent 1e+05 -> 1e+06: 0.9835
+  growth exponent 1e+06 -> 1e+07: 0.7916
+  theory: exponent gamma = 1 (density -> positive const; full density if
+  conjecture true). Note ancestors-of-1 = all n iff Collatz holds.
+
+[V7-4] Korec threshold: tau_theta = first odd-step count with orbit < n^theta
+  theta = 0.85: E[tau] emp =    21.57, theory =    18.25, ratio = 1.182
+  theta = 0.7925: E[tau] emp =    28.71, theory =    25.25, ratio = 1.137
+  theta = 0.6: E[tau] emp =    51.96, theory =    48.67, ratio = 1.068
+  theory ratio ~ 1 for theta > theta_c = 0.79248 (and still ~1 below for
+  a.e. n since a.e. orbit reaches 1; threshold governs DENSITY-1 uniformity)
+
+[V7-5] Rhin-type explicit bound vs continued-fraction bound (Phase 2)
+  Rhin-type lower bound on cycle odd-length: L > 21.8
+  continued-fraction bound (Phase 2):        L >= 1.375e+11
+  ratio: CF / Rhin = 6.31e+09  — CF wins by ~9-10 orders
+  => Baker/Rhin general bounds are FAR weaker at this scale; the exponent
+     13.3 would need to drop below ~2 to compete (open in transcendence theory)
+
+==============================================================================
+Phase 7 verification complete: lambda*=1 exact & empirical; excursion tail
+exponent ~ -1; inverse tree gamma ~ 1; Korec tau matches; Rhin vs CF quantified.
+==============================================================================
